@@ -1,4 +1,4 @@
-"""Real-browser acceptance for the self-contained, generated NEXUS report.
+"""Real-browser acceptance for the self-contained, generated NEXUSENA report.
 
 Run locally (no hosted CI):
     python -m unittest discover -s tests -p 'test_visual_acceptance.py' -v
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "outputs" / "index.html"
 
 
-class NexusReportBrowserAcceptance(unittest.TestCase):
+class NexusenaReportBrowserAcceptance(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         try:
@@ -53,11 +53,11 @@ class NexusReportBrowserAcceptance(unittest.TestCase):
         page = self.open_report(1440, 900)
         self.assertTrue(page.get_by_role("heading", name="From inconsistent files to trusted KPIs").is_visible())
         self.assertTrue(page.get_by_text("SYNTHETIC DATA ONLY", exact=True).is_visible())
-        self.assertTrue(page.locator(".nexus-sales-brand").is_visible())
+        self.assertTrue(page.locator(".nexusena-sales-brand").is_visible())
         self.assertEqual(page.locator(".card").count(), 4)
         self.assertGreater(page.locator(".barrow").count(), 0)
         self.assertEqual(page.locator(".card.reconciliation-pass,.card.reconciliation-fail").count(), 1)
-        self.screenshot_if_requested(page, "nexus-sales-desktop-1440.png")
+        self.screenshot_if_requested(page, "nexusena-sales-desktop-1440.png")
 
     def test_mobile_375_has_no_document_horizontal_overflow(self):
         page = self.open_report(375, 812)
@@ -66,11 +66,11 @@ class NexusReportBrowserAcceptance(unittest.TestCase):
             viewport: document.documentElement.clientWidth
         })""")
         self.assertLessEqual(geometry["scroll"], geometry["viewport"] + 1, geometry)
-        self.assertTrue(page.locator(".nexus-sales-brand").is_visible())
+        self.assertTrue(page.locator(".nexusena-sales-brand").is_visible())
         self.assertTrue(page.locator(".grid .card").first.is_visible())
         page.locator(".sections .panel").last.scroll_into_view_if_needed()
         self.assertTrue(page.locator(".sections .panel").last.is_visible())
-        self.screenshot_if_requested(page, "nexus-sales-mobile-375.png")
+        self.screenshot_if_requested(page, "nexusena-sales-mobile-375.png")
 
     def test_print_ink_and_chart_labels_remain_readable(self):
         page = self.open_report(1440, 900)
@@ -81,7 +81,7 @@ class NexusReportBrowserAcceptance(unittest.TestCase):
         self.assertEqual(ink, "rgb(19, 44, 68)")
         self.assertEqual(label, "rgb(19, 44, 68)")
         self.assertEqual(paper, "rgb(255, 255, 255)")
-        self.screenshot_if_requested(page, "nexus-sales-print-preview.png")
+        self.screenshot_if_requested(page, "nexusena-sales-print-preview.png")
 
 
 if __name__ == "__main__":
